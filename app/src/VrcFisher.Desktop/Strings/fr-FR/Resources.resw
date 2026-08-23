@@ -273,10 +273,10 @@
     <value>Échec du téléchargement du modèle : {0}</value>
   </data>
   <data name="PerformanceInsufficientTitle" xml:space="preserve">
-    <value>Les performances du périphérique sont insuffisantes</value>
+    <value>Les performances d’inférence nécessitent une vérification</value>
   </data>
   <data name="PerformanceInsufficientMessage" xml:space="preserve">
-    <value>L’inférence du mini-jeu dépasse le budget de performance de 65 % même à la limite de 67 ms, ce qui rend l’entrée automatique potentiellement instable.</value>
+    <value>Le temps d’inférence dépasse une limite de contrôle. Consultez les valeurs P95 par étape dans le journal; l’entrée automatique peut être instable.</value>
   </data>
   <data name="PhaseIdle" xml:space="preserve">
     <value>Inactif</value>

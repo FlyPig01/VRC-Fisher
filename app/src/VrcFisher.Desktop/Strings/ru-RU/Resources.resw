@@ -273,10 +273,10 @@
     <value>Не удалось загрузить модель: {0}</value>
   </data>
   <data name="PerformanceInsufficientTitle" xml:space="preserve">
-    <value>Производительность устройства недостаточна</value>
+    <value>Проверьте производительность инференса</value>
   </data>
   <data name="PerformanceInsufficientMessage" xml:space="preserve">
-    <value>Инференс мини-игры превышает бюджет производительности 65% даже при пределе 67 мс, поэтому автоматический ввод может быть нестабильным.</value>
+    <value>Время инференса превысило ограничение управления. Проверьте значения P95 для этапов в журнале; автоматический ввод может быть нестабильным.</value>
   </data>
   <data name="PhaseIdle" xml:space="preserve">
     <value>Ожидание</value>

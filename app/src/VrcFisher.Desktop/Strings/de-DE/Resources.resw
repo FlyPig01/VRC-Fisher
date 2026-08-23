@@ -273,10 +273,10 @@
     <value>Modell-Download fehlgeschlagen: {0}</value>
   </data>
   <data name="PerformanceInsufficientTitle" xml:space="preserve">
-    <value>Geräteleistung unzureichend</value>
+    <value>Inferenzleistung erfordert Aufmerksamkeit</value>
   </data>
   <data name="PerformanceInsufficientMessage" xml:space="preserve">
-    <value>Die Minigame-Inferenz überschreitet auch bei der 67-ms-Grenze das Leistungsbudget von 65 %, daher kann die automatische Eingabe instabil sein.</value>
+    <value>Die Inferenzzeit überschreitet ein Steuerungsbudget. Prüfen Sie die P95-Werte der einzelnen Phasen im Laufzeitprotokoll; die automatische Eingabe kann instabil sein.</value>
   </data>
   <data name="PhaseIdle" xml:space="preserve">
     <value>Leerlauf</value>

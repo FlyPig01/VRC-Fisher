@@ -121,38 +121,12 @@ public sealed class PerformanceProfileStore(string configDirectory)
                     "ProcessorNameString")
                 ?? Environment.GetEnvironmentVariable("PROCESSOR_IDENTIFIER")
                 ?? $"{Environment.ProcessorCount}-logical-processors";
-            if (!provider.Contains("Dml", StringComparison.OrdinalIgnoreCase))
+            if (!provider.Equals("directml", StringComparison.OrdinalIgnoreCase)
+                && !provider.Contains("Dml", StringComparison.OrdinalIgnoreCase))
                 return $"CPU:{cpu.Trim()}";
 
-            var adapters = ReadDisplayAdapters();
-            return $"GPU:{adapters};CPU:{cpu.Trim()}";
-        }
-
-        private static string ReadDisplayAdapters()
-        {
-            try
-            {
-                using var map = Registry.LocalMachine.OpenSubKey(@"HARDWARE\DEVICEMAP\VIDEO");
-                if (map is null) return "DirectML-device-0";
-                var values = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
-                foreach (var name in map.GetValueNames())
-                {
-                    if (map.GetValue(name) is not string registryPath) continue;
-                    const string machinePrefix = @"\Registry\Machine\";
-                    if (!registryPath.StartsWith(machinePrefix, StringComparison.OrdinalIgnoreCase)) continue;
-                    using var adapter = Registry.LocalMachine.OpenSubKey(registryPath[machinePrefix.Length..]);
-                    var description = adapter?.GetValue("DriverDesc") as string
-                        ?? adapter?.GetValue("HardwareInformation.AdapterString") as string;
-                    if (!string.IsNullOrWhiteSpace(description)) values.Add(description.Trim());
-                }
-                return values.Count == 0 ? "DirectML-device-0" : string.Join("+", values);
-            }
-            catch (Exception error) when (error is UnauthorizedAccessException
-                                          or IOException
-                                          or System.Security.SecurityException)
-            {
-                return "DirectML-device-0";
-            }
+            var adapter = WindowsGraphicsAdapterReader.SelectPreferredDirectMlAdapter();
+            return $"GPU:{adapter.Index}:{adapter.Name};CPU:{cpu.Trim()}";
         }
 
         private static string? ReadRegistryValue(string keyPath, string valueName)

@@ -273,10 +273,10 @@
     <value>Download modelli non riuscito: {0}</value>
   </data>
   <data name="PerformanceInsufficientTitle" xml:space="preserve">
-    <value>Prestazioni del dispositivo insufficienti</value>
+    <value>Le prestazioni dell'inferenza richiedono attenzione</value>
   </data>
   <data name="PerformanceInsufficientMessage" xml:space="preserve">
-    <value>L'inferenza del minigioco supera il budget di prestazioni del 65% anche con il limite di 67 ms, quindi l'input automatico potrebbe essere instabile.</value>
+    <value>Il tempo di inferenza supera un limite di controllo. Controlla i valori P95 per fase nel registro; l'input automatico potrebbe essere instabile.</value>
   </data>
   <data name="PhaseIdle" xml:space="preserve">
     <value>Inattivo</value>

@@ -273,10 +273,10 @@
     <value>模型下載失敗：{0}</value>
   </data>
   <data name="PerformanceInsufficientTitle" xml:space="preserve">
-    <value>裝置效能不足</value>
+    <value>推論效能需要注意</value>
   </data>
   <data name="PerformanceInsufficientMessage" xml:space="preserve">
-    <value>即使以 67 毫秒為限制，小遊戲推論仍超出 65% 的效能預算，因此自動輸入可能不穩定。</value>
+    <value>推論耗時超出控制時限，請查看執行記錄中的分階段 P95；自動輸入可能不穩定。</value>
   </data>
   <data name="PhaseIdle" xml:space="preserve">
     <value>閒置</value>

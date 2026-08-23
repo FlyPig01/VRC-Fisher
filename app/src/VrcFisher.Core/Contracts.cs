@@ -438,8 +438,11 @@ public readonly record struct InferencePerformanceSnapshot(
     double? CachedMinigameP95Ms = null,
     double LastFrameAgeMs = 0,
     long InferenceOverruns = 0,
-    long RecentFramesDropped = 0)
+    long RecentFramesDropped = 0,
+    bool LocatorPipelineSlow = false)
 {
+    public bool HasWarning => PerformanceInsufficient || LocatorPipelineSlow;
+
     public static InferencePerformanceSnapshot Default => new(
         Adaptive: true,
         ProfileLoaded: false,

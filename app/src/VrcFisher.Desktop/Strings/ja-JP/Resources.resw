@@ -273,10 +273,10 @@
     <value>モデルのダウンロードに失敗しました: {0}</value>
   </data>
   <data name="PerformanceInsufficientTitle" xml:space="preserve">
-    <value>デバイスの性能が不足しています</value>
+    <value>推論性能を確認してください</value>
   </data>
   <data name="PerformanceInsufficientMessage" xml:space="preserve">
-    <value>ミニゲーム推論は67ms制限でも65%のパフォーマンス予算を超えているため、自動入力が不安定になる可能性があります。</value>
+    <value>推論時間が制御上限を超えました。実行ログで段階別のP95値を確認してください。自動入力が不安定になる可能性があります。</value>
   </data>
   <data name="PhaseIdle" xml:space="preserve">
     <value>待機中</value>

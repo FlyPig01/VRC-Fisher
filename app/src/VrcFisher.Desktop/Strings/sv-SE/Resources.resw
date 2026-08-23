@@ -273,10 +273,10 @@
     <value>Modellnedladdning misslyckades: {0}</value>
   </data>
   <data name="PerformanceInsufficientTitle" xml:space="preserve">
-    <value>Enhetens prestanda är otillräcklig</value>
+    <value>Inferensprestandan behöver kontrolleras</value>
   </data>
   <data name="PerformanceInsufficientMessage" xml:space="preserve">
-    <value>Minispelsinferens överskrider prestandabudgeten på 65 % även vid 67 ms-gränsen, så automatisk inmatning kan vara instabil.</value>
+    <value>Inferenstiden överskrider en styrbudget. Kontrollera P95-värden per fas i körloggen; automatisk inmatning kan vara instabil.</value>
   </data>
   <data name="PhaseIdle" xml:space="preserve">
     <value>Inaktiv</value>

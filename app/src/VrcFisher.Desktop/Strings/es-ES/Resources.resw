@@ -273,10 +273,10 @@
     <value>Error al descargar los modelos: {0}</value>
   </data>
   <data name="PerformanceInsufficientTitle" xml:space="preserve">
-    <value>El rendimiento del dispositivo es insuficiente</value>
+    <value>El rendimiento de inferencia requiere atención</value>
   </data>
   <data name="PerformanceInsufficientMessage" xml:space="preserve">
-    <value>La inferencia del minijuego supera el presupuesto de rendimiento del 65% incluso con el límite de 67 ms, por lo que la entrada automática puede ser inestable.</value>
+    <value>El tiempo de inferencia supera un límite de control. Consulta los valores P95 por etapa en el registro; la entrada automática puede ser inestable.</value>
   </data>
   <data name="PhaseIdle" xml:space="preserve">
     <value>Inactivo</value>

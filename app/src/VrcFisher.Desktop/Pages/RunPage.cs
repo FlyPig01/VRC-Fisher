@@ -161,7 +161,7 @@ internal sealed class RunPage : Page
             (false, true) => UiStrings.Get("PreparationModels"),
             _ => UiStrings.Get("PreparationCapture")
         };
-        _performanceWarning.IsOpen = snapshot.Performance.PerformanceInsufficient;
+        _performanceWarning.IsOpen = snapshot.Performance.HasWarning;
     }
 
     private string FormatExecution(ExecutionRuntimeInfo execution)

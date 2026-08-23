@@ -167,9 +167,10 @@ public sealed class DetectionRuntime(
         }
 
         logger.LogInformation(
-            "runtime session_started session={Session} backend={Backend} requested={Requested} fallback={Fallback} model_version={ModelVersion}",
+            "runtime session_started session={Session} backend={Backend} device_name={DeviceName} requested={Requested} fallback={Fallback} model_version={ModelVersion}",
             _sessionId,
             detector.Execution.Backend,
+            detector.Execution.DeviceName ?? "-",
             detector.Execution.Requested,
             detector.Execution.FellBack,
             modelCatalog.InstalledVersion ?? "-");
@@ -421,12 +422,31 @@ public sealed class DetectionRuntime(
                 var inferenceElapsed = Stopwatch.GetElapsedTime(inferenceStarted);
                 var dropped = _frames.DroppedCount;
                 var droppedForSample = Math.Max(0, dropped - _lastDroppedForSample);
+                var previousPerformance = performance.Snapshot;
                 performance.Record(
                     detection.Workload,
                     inferenceElapsed.TotalMilliseconds,
                     frameAge.TotalMilliseconds,
                     droppedForSample,
                     DateTimeOffset.UtcNow);
+                var currentPerformance = performance.Snapshot;
+                if (PerformanceSnapshotChanged(previousPerformance, currentPerformance))
+                {
+                    logger.LogInformation(
+                        "performance_evaluated session={Session} backend={Backend} device_name={DeviceName} locator_p95_ms={LocatorP95} locator_and_minigame_p95_ms={LocatorAndMinigameP95} cached_minigame_p95_ms={CachedMinigameP95} locator_pipeline_slow={LocatorPipelineSlow} minigame_performance_insufficient={MinigamePerformanceInsufficient} locator_interval_ms={LocatorInterval} hooking_interval_ms={HookingInterval} minigame_interval_ms={MinigameInterval} panel_recheck_interval_ms={PanelRecheckInterval}",
+                        _sessionId,
+                        detector.Execution.Backend,
+                        detector.Execution.DeviceName ?? "-",
+                        FormatNumber(currentPerformance.LocatorP95Ms),
+                        FormatNumber(currentPerformance.LocatorAndMinigameP95Ms),
+                        FormatNumber(currentPerformance.CachedMinigameP95Ms),
+                        currentPerformance.LocatorPipelineSlow,
+                        currentPerformance.PerformanceInsufficient,
+                        currentPerformance.LocatorIntervalMs,
+                        currentPerformance.HookingIntervalMs,
+                        currentPerformance.MinigameIntervalMs,
+                        currentPerformance.PanelRecheckIntervalMs);
+                }
                 _lastDroppedForSample = dropped;
                 if (!detector.CanProduceDecisions)
                 {
@@ -1183,6 +1203,23 @@ public sealed class DetectionRuntime(
 
     private static string FormatMilliseconds(TimeSpan? value) =>
         value?.TotalMilliseconds.ToString("F1", CultureInfo.InvariantCulture) ?? "-";
+
+    private static string FormatNumber(double? value) =>
+        value?.ToString("F1", CultureInfo.InvariantCulture) ?? "-";
+
+    private static bool PerformanceSnapshotChanged(
+        InferencePerformanceSnapshot previous,
+        InferencePerformanceSnapshot current) =>
+        previous.ProfileLoaded != current.ProfileLoaded
+        || previous.LocatorP95Ms != current.LocatorP95Ms
+        || previous.LocatorAndMinigameP95Ms != current.LocatorAndMinigameP95Ms
+        || previous.CachedMinigameP95Ms != current.CachedMinigameP95Ms
+        || previous.PerformanceInsufficient != current.PerformanceInsufficient
+        || previous.LocatorPipelineSlow != current.LocatorPipelineSlow
+        || previous.LocatorIntervalMs != current.LocatorIntervalMs
+        || previous.HookingIntervalMs != current.HookingIntervalMs
+        || previous.MinigameIntervalMs != current.MinigameIntervalMs
+        || previous.PanelRecheckIntervalMs != current.PanelRecheckIntervalMs;
 
     private void Publish(FishingPhase phase, RuntimeMessageCode code, string? detail = null)
     {

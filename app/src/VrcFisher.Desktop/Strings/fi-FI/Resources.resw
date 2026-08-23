@@ -273,10 +273,10 @@
     <value>Mallin lataus epäonnistui: {0}</value>
   </data>
   <data name="PerformanceInsufficientTitle" xml:space="preserve">
-    <value>Laitteen suorituskyky on riittämätön</value>
+    <value>Inferenssin suorituskyky vaatii huomiota</value>
   </data>
   <data name="PerformanceInsufficientMessage" xml:space="preserve">
-    <value>Minipelin päättely ylittää 65 %:n suorituskykybudjetin jopa 67 ms:n rajalla, joten automaattinen syöte voi olla epävakaata.</value>
+    <value>Inferenssiaika ylittää ohjausbudjetin. Tarkista vaihekohtaiset P95-arvot ajolokista; automaattinen syöte voi olla epävakaa.</value>
   </data>
   <data name="PhaseIdle" xml:space="preserve">
     <value>Vapaa</value>

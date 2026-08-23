@@ -90,8 +90,8 @@
   <data name="DownloadComplete" xml:space="preserve"><value>模型下载完成并通过校验。</value></data>
   <data name="DownloadCancelled" xml:space="preserve"><value>模型下载已取消；已安装模型未改变。</value></data>
   <data name="DownloadFailed" xml:space="preserve"><value>模型下载失败：{0}</value></data>
-  <data name="PerformanceInsufficientTitle" xml:space="preserve"><value>设备性能不足</value></data>
-  <data name="PerformanceInsufficientMessage" xml:space="preserve"><value>小游戏推理即使使用 67 ms 上限也超出 65% 性能预算，自动操作可能不稳定。</value></data>
+  <data name="PerformanceInsufficientTitle" xml:space="preserve"><value>推理性能需要注意</value></data>
+  <data name="PerformanceInsufficientMessage" xml:space="preserve"><value>推理耗时超出控制时限，请查看运行日志中的分阶段 P95；自动操作可能不稳定。</value></data>
   <data name="PhaseIdle" xml:space="preserve"><value>空闲</value></data>
   <data name="PhaseCasting" xml:space="preserve"><value>抛竿</value></data>
   <data name="PhaseWaitingForBite" xml:space="preserve"><value>等待咬钩</value></data>

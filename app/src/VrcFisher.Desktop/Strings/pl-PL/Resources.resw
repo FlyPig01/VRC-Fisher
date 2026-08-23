@@ -273,10 +273,10 @@
     <value>Pobieranie modelu nie powiodło się: {0}</value>
   </data>
   <data name="PerformanceInsufficientTitle" xml:space="preserve">
-    <value>Wydajność urządzenia jest niewystarczająca</value>
+    <value>Wydajność wnioskowania wymaga uwagi</value>
   </data>
   <data name="PerformanceInsufficientMessage" xml:space="preserve">
-    <value>Wnioskowanie minigry przekracza budżet wydajności 65% nawet przy limicie 67 ms, więc automatyczne wprowadzanie danych może być niestabilne.</value>
+    <value>Czas wnioskowania przekroczył budżet sterowania. Sprawdź wartości P95 dla etapów w dzienniku; automatyczne wprowadzanie może być niestabilne.</value>
   </data>
   <data name="PhaseIdle" xml:space="preserve">
     <value>Bezczynny</value>

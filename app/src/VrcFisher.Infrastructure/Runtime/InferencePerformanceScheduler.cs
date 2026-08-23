@@ -8,6 +8,7 @@ public sealed class InferencePerformanceScheduler
     public const int MinimumMinigameIntervalMs = 40;
     public const int DefaultCpuMinigameIntervalMs = 50;
     public const int MaximumMinigameIntervalMs = 67;
+    public const double MaximumCombinedInferenceBudgetMs = 140;
     public const int MinigameSpeedupStepMs = 2;
     public const int WarmupSamples = 10;
     public const int MinimumSamples = 30;
@@ -25,6 +26,7 @@ public sealed class InferencePerformanceScheduler
     private bool _unstableSinceEvaluation;
     private bool _profileLoaded;
     private bool _performanceInsufficient;
+    private bool _locatorPipelineSlow;
     private int _locatorIntervalMs;
     private int _hookingIntervalMs;
     private int _minigameIntervalMs;
@@ -67,6 +69,10 @@ public sealed class InferencePerformanceScheduler
         _locatorP95Ms = profile.LocatorP95Ms;
         _locatorAndMinigameP95Ms = profile.LocatorAndMinigameP95Ms;
         _cachedMinigameP95Ms = profile.CachedMinigameP95Ms;
+        _performanceInsufficient = profile.CachedMinigameP95Ms is { } cachedP95
+            && cachedP95 / 0.70 > MaximumMinigameIntervalMs;
+        _locatorPipelineSlow = profile.LocatorAndMinigameP95Ms is { } combinedP95
+            && combinedP95 >= MaximumCombinedInferenceBudgetMs;
         _profileLoaded = true;
     }
 
@@ -122,7 +128,8 @@ public sealed class InferencePerformanceScheduler
         CachedMinigameP95Ms: _cachedMinigameP95Ms,
         LastFrameAgeMs: _lastFrameAgeMs,
         InferenceOverruns: _inferenceOverruns,
-        RecentFramesDropped: _recentFramesDropped);
+        RecentFramesDropped: _recentFramesDropped,
+        LocatorPipelineSlow: _locatorPipelineSlow);
 
     public InferencePerformanceProfile CreateProfile(PerformanceProfileIdentity identity) => new(
         identity,
@@ -160,6 +167,7 @@ public sealed class InferencePerformanceScheduler
         if (_locatorAndMinigame.SampleCount >= MinimumSamples
             && _locatorAndMinigameP95Ms is { } combinedP95)
         {
+            _locatorPipelineSlow = combinedP95 >= MaximumCombinedInferenceBudgetMs;
             var hookingTarget = SnapAndClamp(combinedP95 / 0.80, 80, 250, 10);
             var panelTarget = SnapAndClamp(combinedP95 * 4, 250, 1000, 50);
             Tune(ref _hookingIntervalMs, hookingTarget, 10, stable, now, ref _hookingStableSince);

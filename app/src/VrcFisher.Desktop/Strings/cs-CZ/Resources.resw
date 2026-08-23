@@ -273,10 +273,10 @@
     <value>Stahování modelu selhalo: {0}</value>
   </data>
   <data name="PerformanceInsufficientTitle" xml:space="preserve">
-    <value>Výkon zařízení je nedostatečný</value>
+    <value>Výkon inference vyžaduje pozornost</value>
   </data>
   <data name="PerformanceInsufficientMessage" xml:space="preserve">
-    <value>Inference minihry překračuje 65% rozpočet výkonu i při limitu 67 ms, takže automatický vstup může být nestabilní.</value>
+    <value>Doba inference překročila řídicí rozpočet. Zkontrolujte hodnoty P95 podle fáze v protokolu; automatický vstup může být nestabilní.</value>
   </data>
   <data name="PhaseIdle" xml:space="preserve">
     <value>Nečinnost</value>

@@ -68,6 +68,20 @@ public sealed class InferencePerformanceSchedulerTests
         Assert.False(scheduler.Snapshot.PerformanceInsufficient);
     }
 
+    [Fact]
+    public void Combined_locator_pipeline_reports_a_separate_slow_pipeline_warning()
+    {
+        var scheduler = new InferencePerformanceScheduler(AppOptions.Default, "directml");
+        var now = DateTimeOffset.UtcNow;
+
+        Feed(scheduler, InferenceWorkload.LocatorAndMinigame, 145, 40, ref now);
+        Evaluate(scheduler, InferenceWorkload.LocatorAndMinigame, 145, ref now);
+
+        Assert.True(scheduler.Snapshot.LocatorPipelineSlow);
+        Assert.False(scheduler.Snapshot.PerformanceInsufficient);
+        Assert.True(scheduler.Snapshot.HasWarning);
+    }
+
     [Theory]
     [InlineData(10, 40)]
     [InlineData(40, 40)]

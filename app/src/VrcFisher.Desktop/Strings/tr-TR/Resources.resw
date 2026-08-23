@@ -273,10 +273,10 @@
     <value>Model indirme başarısız: {0}</value>
   </data>
   <data name="PerformanceInsufficientTitle" xml:space="preserve">
-    <value>Aygıt performansı yetersiz</value>
+    <value>Çıkarım performansı kontrol edilmeli</value>
   </data>
   <data name="PerformanceInsufficientMessage" xml:space="preserve">
-    <value>Minigame çıkarımı, 67 ms sınırında bile %65 performans bütçesini aşıyor, bu nedenle otomatik giriş kararsız olabilir.</value>
+    <value>Çıkarım süresi bir kontrol bütçesini aştı. Aşama başına P95 değerlerini çalışma günlüğünde kontrol edin; otomatik giriş kararsız olabilir.</value>
   </data>
   <data name="PhaseIdle" xml:space="preserve">
     <value>Boşta</value>

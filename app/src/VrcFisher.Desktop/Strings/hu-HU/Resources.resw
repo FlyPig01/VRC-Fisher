@@ -273,10 +273,10 @@
     <value>A modell letöltése sikertelen: {0}</value>
   </data>
   <data name="PerformanceInsufficientTitle" xml:space="preserve">
-    <value>Az eszköz teljesítménye elégtelen</value>
+    <value>A következtetési teljesítmény figyelmet igényel</value>
   </data>
   <data name="PerformanceInsufficientMessage" xml:space="preserve">
-    <value>A minijáték-következtetés meghaladja a 65%-os teljesítménykeretet még a 67 ms-os korlát mellett is, így az automatikus bemenet instabil lehet.</value>
+    <value>A következtetési idő túllépett egy vezérlési keretet. Ellenőrizze a fázisonkénti P95 értékeket a futásnaplóban; az automatikus bemenet instabil lehet.</value>
   </data>
   <data name="PhaseIdle" xml:space="preserve">
     <value>Tétlen</value>

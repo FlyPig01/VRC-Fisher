@@ -46,6 +46,16 @@ internal static class WindowsGraphicsAdapterReader
         return adapter is null ? $"DirectML device {deviceId}" : $"{adapter.Name} (DirectML {deviceId})";
     }
 
+    public static GraphicsAdapterInfo SelectPreferredDirectMlAdapter()
+    {
+        var adapter = Read()
+            .OrderByDescending(item => item.DedicatedMemoryBytes > 0)
+            .ThenByDescending(item => item.DedicatedMemoryBytes)
+            .ThenBy(item => item.Index)
+            .FirstOrDefault();
+        return adapter ?? new GraphicsAdapterInfo(0, "DirectML device 0", 0, null);
+    }
+
     private static IReadOnlyList<DxgiAdapter> ReadDxgiAdapters()
     {
         var adapters = new List<DxgiAdapter>();

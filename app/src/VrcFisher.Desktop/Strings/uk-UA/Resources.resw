@@ -273,10 +273,10 @@
     <value>Не вдалося завантажити моделі: {0}</value>
   </data>
   <data name="PerformanceInsufficientTitle" xml:space="preserve">
-    <value>Продуктивність пристрою недостатня</value>
+    <value>Перевірте продуктивність інференсу</value>
   </data>
   <data name="PerformanceInsufficientMessage" xml:space="preserve">
-    <value>Інференс міні-гри перевищує 65% бюджету продуктивності навіть за ліміту 67 мс, тому автоматичне введення може бути нестабільним.</value>
+    <value>Час інференсу перевищив обмеження керування. Перевірте значення P95 для етапів у журналі; автоматичне введення може бути нестабільним.</value>
   </data>
   <data name="PhaseIdle" xml:space="preserve">
     <value>Очікування</value>

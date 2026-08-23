@@ -273,10 +273,10 @@
     <value>ดาวน์โหลดโมเดลล้มเหลว: {0}</value>
   </data>
   <data name="PerformanceInsufficientTitle" xml:space="preserve">
-    <value>ประสิทธิภาพของอุปกรณ์ไม่เพียงพอ</value>
+    <value>ควรตรวจสอบประสิทธิภาพการอนุมาน</value>
   </data>
   <data name="PerformanceInsufficientMessage" xml:space="preserve">
-    <value>การอนุมานมินิเกมเกินงบประมาณประสิทธิภาพ 65% แม้ที่ขีดจำกัด 67 ms ดังนั้นอินพุตอัตโนมัติอาจไม่เสถียร</value>
+    <value>เวลาอนุมานเกินงบควบคุม โปรดตรวจสอบค่า P95 ของแต่ละขั้นตอนในบันทึกการทำงาน อินพุตอัตโนมัติอาจไม่เสถียร</value>
   </data>
   <data name="PhaseIdle" xml:space="preserve">
     <value>ไม่ได้ใช้งาน</value>

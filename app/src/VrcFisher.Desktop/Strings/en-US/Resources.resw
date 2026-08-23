@@ -90,8 +90,8 @@
   <data name="DownloadComplete" xml:space="preserve"><value>Models downloaded and verified.</value></data>
   <data name="DownloadCancelled" xml:space="preserve"><value>Download cancelled; installed models were not changed.</value></data>
   <data name="DownloadFailed" xml:space="preserve"><value>Model download failed: {0}</value></data>
-  <data name="PerformanceInsufficientTitle" xml:space="preserve"><value>Device performance is insufficient</value></data>
-  <data name="PerformanceInsufficientMessage" xml:space="preserve"><value>Minigame inference exceeds the 65% performance budget even at the 67 ms limit, so automatic input may be unstable.</value></data>
+  <data name="PerformanceInsufficientTitle" xml:space="preserve"><value>Inference performance needs attention</value></data>
+  <data name="PerformanceInsufficientMessage" xml:space="preserve"><value>Inference timing exceeded a control budget. Check the runtime log for stage-specific P95 values; automatic input may be unstable.</value></data>
   <data name="PhaseIdle" xml:space="preserve"><value>Idle</value></data>
   <data name="PhaseCasting" xml:space="preserve"><value>Casting</value></data>
   <data name="PhaseWaitingForBite" xml:space="preserve"><value>Waiting for bite</value></data>

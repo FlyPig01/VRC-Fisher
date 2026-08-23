@@ -273,10 +273,10 @@
     <value>Modeldownload mislukt: {0}</value>
   </data>
   <data name="PerformanceInsufficientTitle" xml:space="preserve">
-    <value>Apparaatprestaties zijn onvoldoende</value>
+    <value>Let op de inferentieprestaties</value>
   </data>
   <data name="PerformanceInsufficientMessage" xml:space="preserve">
-    <value>Minigame-inferentie overschrijdt het prestatielimiet van 65% zelfs bij de limiet van 67 ms, dus automatische invoer kan instabiel zijn.</value>
+    <value>De inferentietijd overschrijdt een besturingslimiet. Controleer de P95-waarden per fase in het logboek; automatische invoer kan instabiel zijn.</value>
   </data>
   <data name="PhaseIdle" xml:space="preserve">
     <value>Inactief</value>

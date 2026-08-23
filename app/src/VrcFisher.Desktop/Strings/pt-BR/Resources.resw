@@ -273,10 +273,10 @@
     <value>Falha no download do modelo: {0}</value>
   </data>
   <data name="PerformanceInsufficientTitle" xml:space="preserve">
-    <value>Desempenho do dispositivo insuficiente</value>
+    <value>O desempenho da inferência requer atenção</value>
   </data>
   <data name="PerformanceInsufficientMessage" xml:space="preserve">
-    <value>A inferência do minigame excede o orçamento de desempenho de 65% mesmo no limite de 67 ms, então a entrada automática pode ser instável.</value>
+    <value>O tempo de inferência excedeu um limite de controle. Verifique os valores P95 por etapa no registro; a entrada automática pode ficar instável.</value>
   </data>
   <data name="PhaseIdle" xml:space="preserve">
     <value>Ocioso</value>

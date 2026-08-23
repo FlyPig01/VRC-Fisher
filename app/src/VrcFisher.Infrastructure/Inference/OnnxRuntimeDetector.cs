@@ -227,6 +227,8 @@ public sealed class OnnxRuntimeDetector : IDetector, IDisposable
         string minigamePath,
         ExecutionDevice device)
     {
+        var directMlAdapter = WindowsGraphicsAdapterReader.SelectPreferredDirectMlAdapter();
+
         if (device == ExecutionDevice.Gpu)
         {
 #if VRC_DIRECTML
@@ -234,10 +236,11 @@ public sealed class OnnxRuntimeDetector : IDetector, IDisposable
                 locatorPath,
                 minigamePath,
                 useDirectMl: true,
-                new ExecutionRuntimeInfo(
+                directMlDeviceId: directMlAdapter.Index,
+                execution: new ExecutionRuntimeInfo(
                     device,
                     InferenceBackend.DirectML,
-                    WindowsGraphicsAdapterReader.GetDirectMlDeviceName(0),
+                    $"{directMlAdapter.Name} (DirectML {directMlAdapter.Index})",
                     false,
                     null));
 #else
@@ -250,7 +253,8 @@ public sealed class OnnxRuntimeDetector : IDetector, IDisposable
                 locatorPath,
                 minigamePath,
                 useDirectMl: false,
-                new ExecutionRuntimeInfo(device, InferenceBackend.Cpu, "CPU", false, null));
+                directMlDeviceId: 0,
+                execution: new ExecutionRuntimeInfo(device, InferenceBackend.Cpu, "CPU", false, null));
 
 #if VRC_DIRECTML
         try
@@ -259,10 +263,11 @@ public sealed class OnnxRuntimeDetector : IDetector, IDisposable
                 locatorPath,
                 minigamePath,
                 useDirectMl: true,
-                new ExecutionRuntimeInfo(
+                directMlDeviceId: directMlAdapter.Index,
+                execution: new ExecutionRuntimeInfo(
                     device,
                     InferenceBackend.DirectML,
-                    WindowsGraphicsAdapterReader.GetDirectMlDeviceName(0),
+                    $"{directMlAdapter.Name} (DirectML {directMlAdapter.Index})",
                     false,
                     null));
         }
@@ -272,7 +277,8 @@ public sealed class OnnxRuntimeDetector : IDetector, IDisposable
                 locatorPath,
                 minigamePath,
                 useDirectMl: false,
-                new ExecutionRuntimeInfo(
+                directMlDeviceId: 0,
+                execution: new ExecutionRuntimeInfo(
                     device,
                     InferenceBackend.Cpu,
                     "CPU",
@@ -284,7 +290,8 @@ public sealed class OnnxRuntimeDetector : IDetector, IDisposable
             locatorPath,
             minigamePath,
             useDirectMl: false,
-            new ExecutionRuntimeInfo(device, InferenceBackend.Cpu, "CPU", true, "DirectML is unavailable"));
+            directMlDeviceId: 0,
+            execution: new ExecutionRuntimeInfo(device, InferenceBackend.Cpu, "CPU", true, "DirectML is unavailable"));
 #endif
     }
 
@@ -292,12 +299,13 @@ public sealed class OnnxRuntimeDetector : IDetector, IDisposable
         string locatorPath,
         string minigamePath,
         bool useDirectMl,
+        int directMlDeviceId,
         ExecutionRuntimeInfo execution)
     {
-        var locator = new InferenceSession(locatorPath, CreateOptions(useDirectMl));
+        var locator = new InferenceSession(locatorPath, CreateOptions(useDirectMl, directMlDeviceId));
         try
         {
-            var minigame = new InferenceSession(minigamePath, CreateOptions(useDirectMl));
+            var minigame = new InferenceSession(minigamePath, CreateOptions(useDirectMl, directMlDeviceId));
             return (locator, minigame, execution);
         }
         catch
@@ -307,7 +315,7 @@ public sealed class OnnxRuntimeDetector : IDetector, IDisposable
         }
     }
 
-    private static SessionOptions CreateOptions(bool useDirectMl)
+    private static SessionOptions CreateOptions(bool useDirectMl, int directMlDeviceId)
     {
         var options = new SessionOptions
         {
@@ -320,7 +328,7 @@ public sealed class OnnxRuntimeDetector : IDetector, IDisposable
 #if VRC_DIRECTML
             options.ExecutionMode = ExecutionMode.ORT_SEQUENTIAL;
             options.EnableMemoryPattern = false;
-            options.AppendExecutionProvider_DML(0);
+            options.AppendExecutionProvider_DML(directMlDeviceId);
 #else
             throw new PlatformNotSupportedException("当前构建未包含 DirectML Provider");
 #endif
